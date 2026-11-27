@@ -34,10 +34,6 @@
     UILabel *title = [[UILabel alloc] init];
     title.text = @"GPUPixel Demo";
     title.font = [UIFont boldSystemFontOfSize:24];
-    UILabel *note = [[UILabel alloc] init];
-    note.text = @"夸张低质预设演示 · 非官方默认效果";
-    note.font = [UIFont systemFontOfSize:12];
-    note.textColor = UIColor.secondaryLabelColor;
     _preview = [[UIImageView alloc] init];
     _preview.contentMode = UIViewContentModeScaleAspectFit;
     _preview.backgroundColor = UIColor.blackColor;
@@ -80,7 +76,7 @@
     _status.numberOfLines = 2;
     _status.font = [UIFont systemFontOfSize:12];
     _status.textColor = UIColor.secondaryLabelColor;
-    for (UIView *v in @[title, note, _preview, adjustments, buttons, _status]) {
+    for (UIView *v in @[title, _preview, adjustments, buttons, _status]) {
         v.translatesAutoresizingMaskIntoConstraints = NO;
         [self.view addSubview:v];
     }
@@ -90,13 +86,9 @@
         [title.trailingAnchor constraintEqualToAnchor:safe.trailingAnchor constant:-16],
         [title.topAnchor constraintEqualToAnchor:safe.topAnchor constant:8],
         [title.heightAnchor constraintEqualToConstant:30],
-        [note.leadingAnchor constraintEqualToAnchor:title.leadingAnchor],
-        [note.trailingAnchor constraintEqualToAnchor:title.trailingAnchor],
-        [note.topAnchor constraintEqualToAnchor:title.bottomAnchor constant:4],
-        [note.heightAnchor constraintEqualToConstant:20],
         [_preview.leadingAnchor constraintEqualToAnchor:title.leadingAnchor],
         [_preview.trailingAnchor constraintEqualToAnchor:title.trailingAnchor],
-        [_preview.topAnchor constraintEqualToAnchor:note.bottomAnchor constant:8],
+        [_preview.topAnchor constraintEqualToAnchor:title.bottomAnchor constant:8],
         [_preview.bottomAnchor constraintEqualToAnchor:adjustments.topAnchor constant:-8],
         [adjustments.leadingAnchor constraintEqualToAnchor:title.leadingAnchor],
         [adjustments.trailingAnchor constraintEqualToAnchor:title.trailingAnchor],
