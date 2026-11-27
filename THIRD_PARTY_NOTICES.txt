@@ -1,0 +1,14 @@
+GPUPixel iOS Demo uses GPUPixel v1.3.1 by PixPark.
+Upstream: https://github.com/pixpark/gpupixel
+License: Apache License, Version 2.0 (see LICENSE-GPUPIXEL.txt).
+
+The demo wrapper and the deliberately exaggerated filter parameters are separate
+from upstream's default/recommended demonstration settings.
+
+The official precompiled framework contains upstream third-party components,
+including Mars Face Kit, MNN and libyuv. This demo invokes only the image-filter
+pipeline and, for nonzero face-shape controls, its Mars face detector. The presence of the main repository
+Apache license is not an independent clearance of all third-party binary or model
+rights for commercial redistribution.
+
+This build contains no private user images, Apple signing keys or credentials.

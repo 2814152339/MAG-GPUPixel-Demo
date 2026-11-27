@@ -1,0 +1,9 @@
+.work/
+.build/
+vendor/
+.tools/
+*.ipa
+*.zip
+*.p12
+*.mobileprovision
+.DS_Store

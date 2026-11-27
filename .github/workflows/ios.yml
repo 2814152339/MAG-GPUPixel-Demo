@@ -1,0 +1,41 @@
+name: Build unsigned iPhone demo
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [codex/gpupixel-demo]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ios-demo-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  iphone:
+    # Standard runner: free for a public repository, not a paid larger runner.
+    runs-on: macos-15
+    timeout-minutes: 15
+    env:
+      DEVELOPER_DIR: /Applications/Xcode_16.4.app/Contents/Developer
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Verify installed Xcode
+        run: |
+          test -d "$DEVELOPER_DIR"
+          xcodebuild -version
+          xcrun --sdk iphoneos --show-sdk-path
+      - name: Compile and verify unsigned arm64 device IPA
+        run: bash scripts/build_ios.sh
+      - name: Upload IPA and verification evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: GPUPixelDemo-iPhone-unsigned-${{ github.run_number }}
+          path: .build/artifacts/
+          include-hidden-files: true
+          if-no-files-found: warn
+          retention-days: 7
